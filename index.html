@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KreateHub Digital Solutions — Build. Design. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --ink:#14213D;
+    --coral:#FF5C39;
+    --paper:#F5F1EA;
+    --green:#1AA37A;
+    --line:#D9D3C7;
+  }
+  *{font-family:'Inter',sans-serif;}
+  .font-display{font-family:'Space Grotesk',sans-serif;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+  body{background:var(--paper); color:var(--ink);}
+
+  /* Crop-mark card — signature element */
+  .crop-card{
+    position:relative;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .crop-card::before, .crop-card::after,
+  .crop-card .cm-tl, .crop-card .cm-br{content:'';}
+  .crop-card .cm{
+    position:absolute; width:14px; height:14px; pointer-events:none;
+  }
+  .cm-tl{top:-1px; left:-1px; border-top:2px solid var(--coral); border-left:2px solid var(--coral);}
+  .cm-tr{top:-1px; right:-1px; border-top:2px solid var(--coral); border-right:2px solid var(--coral);}
+  .cm-bl{bottom:-1px; left:-1px; border-bottom:2px solid var(--coral); border-left:2px solid var(--coral);}
+  .cm-br{bottom:-1px; right:-1px; border-bottom:2px solid var(--coral); border-right:2px solid var(--coral);}
+
+  /* Blueprint grid background for hero */
+  .grid-bg{
+    background-image:
+      linear-gradient(to right, rgba(20,33,61,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20,33,61,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn-primary:hover{ background:var(--coral); transform: translateY(-2px); }
+
+  .btn-outline{
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+    transition: all .15s ease;
+  }
+  .btn-outline:hover{ background:var(--ink); color:#fff; }
+
+  .nav-link{
+    position:relative;
+  }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0;
+    background:var(--coral); transition:width .2s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  .price-pop{
+    background:var(--ink);
+    color:#fff;
+  }
+  .price-pop .crop-line{ border-color: rgba(255,255,255,0.15) !important; }
+  .price-pop .cm-tl, .price-pop .cm-tr, .price-pop .cm-bl, .price-pop .cm-br{ border-color: var(--coral); }
+
+  .filter-btn{
+    border:1px solid var(--line);
+    transition: all .15s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{
+    background:var(--ink); color:#fff; border-color:var(--ink);
+  }
+
+  .reveal{
+    opacity:0; transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .btn-primary:hover{ transform:none; }
+  }
+
+  .scroll-px{ scroll-padding-top: 80px; }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--paper); }
+  ::-webkit-scrollbar-thumb{ background:var(--line); border-radius:6px; }
+</style>
+</head>
+<body class="scroll-px">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#F5F1EA]/90 backdrop-blur border-b border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#home" class="font-display text-xl font-bold tracking-tight">
+      KreateHub<span style="color:var(--coral)">.</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="#contact" class="hidden md:inline-block btn-primary text-sm font-medium px-5 py-2.5">
+      Get Free Consultation
+    </a>
+    <!-- mobile -->
+    <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+      <span class="block w-6 h-0.5 bg-[var(--ink)]"></span>
+      <span class="block w-6 h-0.5 bg-[var(--ink)]"></span>
+      <span class="block w-6 h-0.5 bg-[var(--ink)]"></span>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-[var(--line)] bg-[#F5F1EA] px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn-primary text-center px-5 py-2.5 mt-1">Get Free Consultation</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="pt-16 grid-bg border-b border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 reveal" id="hero-text">
+      <p class="tag text-[var(--coral)] mb-4">// KreateHub Digital Solutions</p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
+        Professional websites, marketing &amp; design — built for growing businesses.
+      </h1>
+      <p class="mt-6 text-base sm:text-lg text-[var(--ink)]/70 max-w-xl">
+        We help businesses, startups, students, and personal brands build a powerful
+        online presence through websites, social media management, UI/UX design,
+        and creative graphic solutions.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#contact" class="btn-primary px-6 py-3.5 text-sm font-semibold">Get Free Consultation</a>
+        <a href="#portfolio" class="btn-outline px-6 py-3.5 text-sm font-semibold">View Portfolio</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 reveal" id="hero-visual">
+      <div class="crop-card p-6 sm:p-8">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <div class="flex items-center justify-between mb-6">
+          <span class="tag text-[var(--ink)]/40">build-sheet / 001</span>
+          <span class="w-2.5 h-2.5 rounded-full" style="background:var(--green)"></span>
+        </div>
+        <!-- mini "website mockup" -->
+        <div class="border border-[var(--line)] rounded-md overflow-hidden mb-4">
+          <div class="flex items-center gap-1.5 px-3 py-2 border-b border-[var(--line)] bg-[#FAF8F4]">
+            <span class="w-2 h-2 rounded-full bg-[var(--coral)]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#E8C95B]"></span>
+            <span class="w-2 h-2 rounded-full" style="background:var(--green)"></span>
+            <span class="ml-3 tag text-[var(--ink)]/40">yourbrand.lk</span>
+          </div>
+          <div class="p-4 grid grid-cols-3 gap-2">
+            <div class="col-span-3 h-16 rounded bg-[var(--ink)]/5"></div>
+            <div class="h-12 rounded bg-[var(--coral)]/15"></div>
+            <div class="h-12 rounded bg-[var(--ink)]/5"></div>
+            <div class="h-12 rounded" style="background:rgba(26,163,122,0.12)"></div>
+          </div>
+        </div>
+        <!-- analytics row -->
+        <div class="flex items-end gap-2 h-16 mb-4 px-1">
+          <div class="flex-1 rounded-t bg-[var(--ink)]/10" style="height:40%"></div>
+          <div class="flex-1 rounded-t bg-[var(--ink)]/10" style="height:65%"></div>
+          <div class="flex-1 rounded-t" style="height:90%; background:var(--coral)"></div>
+          <div class="flex-1 rounded-t bg-[var(--ink)]/10" style="height:55%"></div>
+          <div class="flex-1 rounded-t" style="height:75%; background:rgba(26,163,122,0.4)"></div>
+          <div class="flex-1 rounded-t bg-[var(--ink)]/10" style="height:35%"></div>
+        </div>
+        <div class="flex items-center justify-between tag text-[var(--ink)]/40">
+          <span>status: live</span>
+          <span>v1.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="border-b border-[var(--line)] bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+    <div>
+      <p class="font-display text-3xl sm:text-4xl font-bold">50+</p>
+      <p class="tag text-[var(--ink)]/50 mt-2">Projects completed</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl sm:text-4xl font-bold">20+</p>
+      <p class="tag text-[var(--ink)]/50 mt-2">Happy clients</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl sm:text-4xl font-bold">100+</p>
+      <p class="tag text-[var(--ink)]/50 mt-2">Designs delivered</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl sm:text-4xl font-bold">100%</p>
+      <p class="tag text-[var(--ink)]/50 mt-2">Client satisfaction</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-14 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// What we do</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Services built for where you're starting from</h2>
+      <p class="mt-3 text-[var(--ink)]/60 max-w-2xl">From a student portfolio to a full business platform — pick what you need, scale when you're ready.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Website Dev -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">01</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Website Development</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Professional, responsive websites for businesses and personal brands.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Responsive design</li>
+          <li>— SEO friendly</li>
+          <li>— Contact forms</li>
+          <li>— Hosting assistance</li>
+        </ul>
+        <p class="font-display font-semibold">From LKR 25,000</p>
+      </div>
+
+      <!-- Portfolio -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">02</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Personal Portfolio Websites</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Perfect for students, professionals, and freelancers building their name online.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Students</li>
+          <li>— Professionals</li>
+          <li>— Freelancers</li>
+        </ul>
+        <p class="font-display font-semibold">From LKR 15,000</p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">03</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Social Media Management</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Consistent, on-brand content that keeps your audience engaged.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Content planning</li>
+          <li>— Post design</li>
+          <li>— Reel creation</li>
+          <li>— Analytics</li>
+        </ul>
+        <p class="font-display font-semibold">From LKR 10,000/mo</p>
+      </div>
+
+      <!-- UI/UX -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">04</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">UI/UX Design</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Clean, usable interfaces for apps, websites, and dashboards.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Wireframes</li>
+          <li>— Mobile apps</li>
+          <li>— Website UI</li>
+          <li>— Dashboard design</li>
+        </ul>
+        <p class="font-display font-semibold">From LKR 12,000</p>
+      </div>
+
+      <!-- Graphic Design -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">05</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Graphic Design</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Print and digital design for everyday business and tuition needs.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Flyers &amp; posters</li>
+          <li>— Tuition posters</li>
+          <li>— Business cards</li>
+          <li>— Brochures &amp; social posts</li>
+        </ul>
+        <p class="font-display font-semibold">From LKR 1,000</p>
+      </div>
+
+      <!-- Academic -->
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">06</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Academic Support</h3>
+        <p class="text-sm text-[var(--ink)]/65 mb-4">Help presenting your work clearly — for assignments and presentations.</p>
+        <ul class="text-sm space-y-1.5 text-[var(--ink)]/75 mb-5">
+          <li>— Report formatting</li>
+          <li>— PowerPoint presentations</li>
+          <li>— Research guidance</li>
+          <li>— Referencing</li>
+        </ul>
+        <p class="font-display font-semibold">Get a quote</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-20 lg:py-28 bg-white border-y border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-10 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Selected work</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Portfolio</h2>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-10 reveal">
+      <button class="filter-btn active px-4 py-2 text-sm font-medium" data-filter="all">All</button>
+      <button class="filter-btn px-4 py-2 text-sm font-medium" data-filter="websites">Websites</button>
+      <button class="filter-btn px-4 py-2 text-sm font-medium" data-filter="uiux">UI/UX</button>
+      <button class="filter-btn px-4 py-2 text-sm font-medium" data-filter="social">Social Media</button>
+      <button class="filter-btn px-4 py-2 text-sm font-medium" data-filter="graphics">Graphics</button>
+    </div>
+
+    <div id="portfolioGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-14 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Investment</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Website packages</h2>
+      <p class="mt-3 text-[var(--ink)]/60 max-w-2xl">Transparent pricing — choose the package that fits where your project is right now.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+      <!-- Starter -->
+      <div class="crop-card p-8 flex flex-col reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <h3 class="font-display text-lg font-semibold">Starter Website</h3>
+        <p class="font-display text-3xl font-bold mt-3 mb-1">LKR 25,000</p>
+        <p class="tag text-[var(--ink)]/40 mb-6">one-time</p>
+        <ul class="text-sm space-y-2.5 text-[var(--ink)]/75 mb-8 flex-1">
+          <li>✓ Up to 5 pages</li>
+          <li>✓ Mobile responsive</li>
+          <li>✓ Contact form</li>
+          <li>✓ Basic SEO</li>
+          <li>✓ Free support — 7 days</li>
+        </ul>
+        <a href="#contact" class="btn-outline text-center px-6 py-3 text-sm font-semibold">Get Started</a>
+      </div>
+
+      <!-- Business -->
+      <div class="price-pop crop-card p-8 flex flex-col reveal lg:-translate-y-3 relative">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="absolute -top-3 right-6 tag bg-[var(--coral)] text-white px-3 py-1">Most popular</span>
+        <h3 class="font-display text-lg font-semibold">Business Website</h3>
+        <p class="font-display text-3xl font-bold mt-3 mb-1">LKR 45,000</p>
+        <p class="tag text-white/50 mb-6">one-time</p>
+        <ul class="text-sm space-y-2.5 text-white/85 mb-8 flex-1">
+          <li>✓ Up to 10 pages</li>
+          <li>✓ Custom design</li>
+          <li>✓ WhatsApp integration</li>
+          <li>✓ SEO setup</li>
+          <li>✓ Analytics</li>
+          <li>✓ Free support — 30 days</li>
+        </ul>
+        <a href="#contact" class="text-center px-6 py-3 text-sm font-semibold" style="background:var(--coral); color:#fff;">Get Started</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="crop-card p-8 flex flex-col reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <h3 class="font-display text-lg font-semibold">Premium Website</h3>
+        <p class="font-display text-3xl font-bold mt-3 mb-1">LKR 75,000+</p>
+        <p class="tag text-[var(--ink)]/40 mb-6">project-based</p>
+        <ul class="text-sm space-y-2.5 text-[var(--ink)]/75 mb-8 flex-1">
+          <li>✓ Unlimited pages</li>
+          <li>✓ Advanced UI</li>
+          <li>✓ Admin panel</li>
+          <li>✓ Booking system</li>
+          <li>✓ E-commerce support</li>
+        </ul>
+        <a href="#contact" class="btn-outline text-center px-6 py-3 text-sm font-semibold">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Social packages -->
+    <div class="mb-10 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Ongoing</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Social media packages</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="border border-[var(--line)] bg-white p-7 reveal">
+        <h3 class="font-display text-lg font-semibold mb-1">Basic</h3>
+        <p class="font-display text-2xl font-bold mb-4">LKR 10,000<span class="text-sm font-normal text-[var(--ink)]/50">/mo</span></p>
+        <ul class="text-sm space-y-2 text-[var(--ink)]/75">
+          <li>✓ 10 posts</li>
+          <li>✓ 1 reel</li>
+          <li>✓ Monthly report</li>
+        </ul>
+      </div>
+      <div class="border border-[var(--line)] bg-white p-7 reveal">
+        <h3 class="font-display text-lg font-semibold mb-1">Growth</h3>
+        <p class="font-display text-2xl font-bold mb-4">LKR 20,000<span class="text-sm font-normal text-[var(--ink)]/50">/mo</span></p>
+        <ul class="text-sm space-y-2 text-[var(--ink)]/75">
+          <li>✓ 20 posts</li>
+          <li>✓ 4 reels</li>
+          <li>✓ Caption writing</li>
+          <li>✓ Analytics report</li>
+        </ul>
+      </div>
+      <div class="border border-[var(--line)] bg-white p-7 reveal">
+        <h3 class="font-display text-lg font-semibold mb-1">Premium</h3>
+        <p class="font-display text-2xl font-bold mb-4">LKR 35,000<span class="text-sm font-normal text-[var(--ink)]/50">/mo</span></p>
+        <ul class="text-sm space-y-2 text-[var(--ink)]/75">
+          <li>✓ 30 posts</li>
+          <li>✓ 8 reels</li>
+          <li>✓ Full page management</li>
+          <li>✓ Ad strategy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="py-20 lg:py-28 bg-white border-y border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-14 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Why KreateHub</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Built around how you actually work</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal">
+        <p class="font-display text-2xl font-bold mb-2" style="color:var(--coral)">01</p>
+        <h3 class="font-display font-semibold mb-2">Affordable pricing</h3>
+        <p class="text-sm text-[var(--ink)]/65">Designed for startups, students, and SMEs working with real budgets.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-display text-2xl font-bold mb-2" style="color:var(--coral)">02</p>
+        <h3 class="font-display font-semibold mb-2">Modern designs</h3>
+        <p class="text-sm text-[var(--ink)]/65">Clean layouts and current UI/UX trends — no dated templates.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-display text-2xl font-bold mb-2" style="color:var(--coral)">03</p>
+        <h3 class="font-display font-semibold mb-2">Fast delivery</h3>
+        <p class="text-sm text-[var(--ink)]/65">Projects scoped clearly and completed on time, every time.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-display text-2xl font-bold mb-2" style="color:var(--coral)">04</p>
+        <h3 class="font-display font-semibold mb-2">Ongoing support</h3>
+        <p class="text-sm text-[var(--ink)]/65">We don't disappear after launch — post-launch help is included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-12 reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Client feedback</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">What clients say</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <p class="mb-4" style="color:var(--coral)">★★★★★</p>
+        <p class="text-sm text-[var(--ink)]/75 mb-5">KreateHub delivered our website ahead of schedule and communicated clearly through every step. Exactly what our small business needed.</p>
+        <p class="font-display font-semibold text-sm">Nadeesha Perera</p>
+        <p class="tag text-[var(--ink)]/40">Bakehouse Colombo</p>
+      </div>
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <p class="mb-4" style="color:var(--coral)">★★★★★</p>
+        <p class="text-sm text-[var(--ink)]/75 mb-5">As a final-year student, I needed a portfolio fast and affordable. The team made it simple and the result looked far more professional than I expected.</p>
+        <p class="font-display font-semibold text-sm">Tharindu Silva</p>
+        <p class="tag text-[var(--ink)]/40">Undergraduate, UoM</p>
+      </div>
+      <div class="crop-card p-7 reveal">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <p class="mb-4" style="color:var(--coral)">★★★★★</p>
+        <p class="text-sm text-[var(--ink)]/75 mb-5">Our tuition class posters and social media have looked sharp ever since we started working with KreateHub. Enrollments are up and the page actually looks alive.</p>
+        <p class="font-display font-semibold text-sm">Mrs. Fernando</p>
+        <p class="tag text-[var(--ink)]/40">Apex Tuition Institute</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 lg:py-28 bg-white border-y border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-start">
+    <div class="reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Who we are</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-5">About KreateHub Digital Solutions</h2>
+      <p class="text-[var(--ink)]/70 leading-relaxed mb-4">
+        KreateHub Digital Solutions is a creative digital agency focused on helping businesses,
+        entrepreneurs, and students achieve their goals through technology, design, and
+        digital marketing solutions.
+      </p>
+      <p class="text-[var(--ink)]/70 leading-relaxed">
+        Whether you're launching your first business website, refreshing your social
+        media presence, or putting together a portfolio for university applications —
+        we build it with the same care and attention to detail.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6 reveal">
+      <div class="crop-card p-7">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">Mission</span>
+        <p class="font-display text-lg font-semibold mt-3">Affordable, professional digital services for everyone.</p>
+      </div>
+      <div class="crop-card p-7">
+        <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+        <span class="tag text-[var(--coral)]">Vision</span>
+        <p class="font-display text-lg font-semibold mt-3">To become one of Sri Lanka's most trusted digital solution providers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 lg:py-28 grid-bg">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12">
+    <div class="reveal">
+      <p class="tag text-[var(--coral)] mb-3">// Let's talk</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">Tell us what you're building</h2>
+      <p class="text-[var(--ink)]/65 mb-8 max-w-md">Send us a few details and we'll get back to you with next steps — usually within 24 hours.</p>
+
+      <div class="space-y-4 text-sm">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 flex items-center justify-center border border-[var(--line)] bg-white tag">WA</span>
+          <span>+94 7X XXX XXXX (WhatsApp)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 flex items-center justify-center border border-[var(--line)] bg-white tag">@</span>
+          <span>hello@kreatehub.lk</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 flex items-center justify-center border border-[var(--line)] bg-white tag">IG</span>
+          <span>instagram.com/kreatehub</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 flex items-center justify-center border border-[var(--line)] bg-white tag">FB</span>
+          <span>facebook.com/kreatehub</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 flex items-center justify-center border border-[var(--line)] bg-white tag">in</span>
+          <span>linkedin.com/company/kreatehub</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="crop-card p-7 sm:p-8 reveal">
+      <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="tag text-[var(--ink)]/50 block mb-2">Name</label>
+          <input required type="text" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]" placeholder="Your name">
+        </div>
+        <div>
+          <label class="tag text-[var(--ink)]/50 block mb-2">Phone</label>
+          <input required type="tel" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]" placeholder="07X XXX XXXX">
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="tag text-[var(--ink)]/50 block mb-2">Email</label>
+        <input required type="email" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]" placeholder="you@email.com">
+      </div>
+      <div class="mb-4">
+        <label class="tag text-[var(--ink)]/50 block mb-2">Service required</label>
+        <select class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]">
+          <option>Website Development</option>
+          <option>Personal Portfolio Website</option>
+          <option>Social Media Management</option>
+          <option>UI/UX Design</option>
+          <option>Graphic Design</option>
+          <option>Academic Support</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="mb-6">
+        <label class="tag text-[var(--ink)]/50 block mb-2">Message</label>
+        <textarea required rows="4" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]" placeholder="Tell us a bit about your project..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary w-full px-6 py-3.5 text-sm font-semibold">Send Inquiry</button>
+      <p id="formNote" class="tag text-[var(--ink)]/40 mt-3 hidden">Thanks — we'll be in touch shortly.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[var(--ink)] text-white/80 py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+    <a href="#home" class="font-display text-lg font-bold text-white">KreateHub<span style="color:var(--coral)">.</span></a>
+    <nav class="flex flex-wrap gap-6 text-sm">
+      <a href="#home" class="hover:text-white">Home</a>
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#portfolio" class="hover:text-white">Portfolio</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+      <a href="#about" class="hover:text-white">About</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+    </nav>
+    <div class="flex gap-4 text-sm tag">
+      <span>WA</span><span>IG</span><span>FB</span><span>in</span>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-8 pt-6 border-t border-white/10 tag text-white/40">
+    © 2026 KreateHub Digital Solutions. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Portfolio data
+  const portfolioItems = [
+    { name: 'Bakehouse Colombo', type: 'Business Website', cat: 'websites' },
+    { name: 'Apex Tuition Institute', type: 'Tuition Poster Series', cat: 'graphics' },
+    { name: 'Glow Skincare', type: 'Social Media Management', cat: 'social' },
+    { name: 'Tharindu — Portfolio', type: 'Personal Portfolio Site', cat: 'websites' },
+    { name: 'FinTrack App', type: 'UI/UX Design', cat: 'uiux' },
+    { name: 'Spice Route Café', type: 'Brand Graphics', cat: 'graphics' },
+    { name: 'Nova Fitness', type: 'Website + Booking', cat: 'websites' },
+    { name: 'StudySphere', type: 'Dashboard UI', cat: 'uiux' },
+    { name: 'Urban Threads', type: 'Instagram Content Pack', cat: 'social' },
+  ];
+
+  const grid = document.getElementById('portfolioGrid');
+
+  function renderPortfolio(filter){
+    grid.innerHTML = '';
+    portfolioItems
+      .filter(item => filter === 'all' || item.cat === filter)
+      .forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'crop-card p-0 overflow-hidden reveal show';
+        card.innerHTML = `
+          <span class="cm cm-tl"></span><span class="cm cm-tr"></span><span class="cm cm-bl"></span><span class="cm cm-br"></span>
+          <div class="grid-bg h-44 flex items-center justify-center border-b border-[var(--line)]">
+            <span class="tag text-[var(--ink)]/30">project image</span>
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <p class="font-display font-semibold">${item.name}</p>
+              <p class="tag text-[var(--ink)]/40 mt-1">${item.type}</p>
+            </div>
+            <span class="tag" style="color:var(--coral)">View →</span>
+          </div>`;
+        grid.appendChild(card);
+      });
+  }
+  renderPortfolio('all');
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio(btn.dataset.filter);
+    });
+  });
+
+  // Contact form (demo only)
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formNote').classList.remove('hidden');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
