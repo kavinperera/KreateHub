@@ -620,7 +620,7 @@
         <textarea required rows="4" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-[#FAF8F4] focus:outline-none focus:border-[var(--coral)]" placeholder="Tell us a bit about your project..."></textarea>
       </div>
       <button type="submit" class="btn-primary w-full px-6 py-3.5 text-sm font-semibold">Send Inquiry</button>
-      <p id="formNote" class="tag text-[var(--ink)]/40 mt-3 hidden">Thanks — we'll be in touch shortly.</p>
+      <p id="formNote" class="tag text-[var(--ink)]/40 mt-3 hidden">Opening your email app to send this inquiry...</p>
     </form>
   </div>
 </section>
@@ -710,11 +710,31 @@
     });
   });
 
-  // Contact form (demo only)
+  // Contact form - opens email client with details pre-filled
   document.getElementById('contactForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    const form = e.target;
+    const name = form.querySelector('input[type="text"]').value;
+    const phone = form.querySelector('input[type="tel"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    const service = form.querySelector('select').value;
+    const message = form.querySelector('textarea').value;
+
+    const subject = `New Inquiry from ${name} - ${service}`;
+    const body =
+`Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service Required: ${service}
+
+Message:
+${message}`;
+
+    const mailto = `mailto:pererakavin552@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+
     document.getElementById('formNote').classList.remove('hidden');
-    e.target.reset();
+    form.reset();
   });
 </script>
 </body>
